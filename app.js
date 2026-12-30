@@ -430,8 +430,8 @@ async function actualizarReporteGeneral() {
       responsive: true,
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: '#ccc' }, grid: { color: '#333' } },
-        y: { ticks: { color: '#ccc' }, grid: { color: '#333' } }
+        x: { ticks: { color: '#333' }, grid: { color: '#c9d1c1' } },
+        y: { ticks: { color: '#333' }, grid: { color: '#c9d1c1' } }
       }
     }
   });
@@ -445,13 +445,13 @@ async function cargarStockInsumosReporte() {
   if (!cont) return;
 
   if (insumos.length === 0) {
-    cont.innerHTML = '<div style="color:#aaa; font-size:14px;">No hay insumos registrados.</div>';
+    cont.innerHTML = '<div style="color:#444; font-size:14px;">No hay insumos registrados.</div>';
     return;
   }
 
   let html = '<table><tr><th>Insumo</th><th>Stock</th><th>Unidad</th></tr>';
   insumos.forEach((ins, i) => {
-    const colorStock = ins.stock <= 5 ? '#ff5252' : '#00e676';
+    const colorStock = ins.stock <= 5 ? '#a3140c' : '#14602f';
     html += `<tr class="${i % 2 === 0 ? 'row-even' : 'row-odd'}">
       <td>${ins.nombre}</td>
       <td style="color:${colorStock}; font-weight:bold;">${ins.stock}</td>
@@ -503,7 +503,7 @@ async function mostrarFichaProducto(prod) {
   const contIng = document.getElementById('ficha-ingredientes');
 
   if (componentes.length === 0) {
-    contIng.innerHTML = '<div style="color:#aaa; font-size:14px;">Sin ingredientes o materiales vinculados.</div>';
+    contIng.innerHTML = '<div style="color:#444; font-size:14px;">Sin ingredientes o materiales vinculados.</div>';
   } else {
     let html = '<h6 style="margin:5px 0; text-align:left;">Materiales / Ingredientes:</h6><ul>';
     for (let c of componentes) {
@@ -534,7 +534,7 @@ async function cargarConsultaStock(tipo) {
   if (!contenedor) return;
 
   if (prods.length === 0) {
-    contenedor.innerHTML = '<div class="card" style="text-align:center; color:#aaa;">No se encontraron productos.</div>';
+    contenedor.innerHTML = '<div class="card" style="text-align:center; color:#444;">No se encontraron productos.</div>';
     return;
   }
 
@@ -556,25 +556,25 @@ async function cargarConsultaStock(tipo) {
     }
 
     const fotoHtml = p.foto_path 
-      ? `<img src="${p.foto_path}" style="width:70px; height:70px; object-fit:cover; border-radius:6px; border:1px solid #444; flex-shrink:0;">`
-      : `<div style="width:70px; height:70px; background:#222; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#777; flex-shrink:0;">Sin Foto</div>`;
+      ? `<img src="${p.foto_path}" style="width:70px; height:70px; object-fit:cover; border-radius:6px; border:1px solid #56634f; flex-shrink:0;">`
+      : `<div style="width:70px; height:70px; background:#e3e9dc; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#555; flex-shrink:0;">Sin Foto</div>`;
 
     html += `
       <div class="card" style="margin-bottom: 10px; border-left: 4px solid #00b359;">
         <div style="display:flex; gap:10px; align-items:center;">
           ${fotoHtml}
           <div style="flex:1; overflow:hidden;">
-            <h4 style="margin:0 0 3px 0; font-size:14px; color:#00d9ff; text-align:left;">${p.detalle}</h4>
-            <div style="font-size:14px; color:#aaa; margin-bottom:4px;">Cód: <b>${p.codigo}</b> | Stock: <b style="color:#ffb74d;">${p.stock}</b></div>
+            <h4 style="margin:0 0 3px 0; font-size:14px; color:#005a75; text-align:left;">${p.detalle}</h4>
+            <div style="font-size:14px; color:#444; margin-bottom:4px;">Cód: <b>${p.codigo}</b> | Stock: <b style="color:#8a4b00;">${p.stock}</b></div>
             
             <div style="display:flex; gap:8px; font-size:14px; margin-bottom:4px; flex-wrap:wrap;">
-              <span style="background:#222; padding:2px 6px; border-radius:4px; border:1px solid #444;">Costo: <b>$${p.precio_costo.toFixed(2)}</b></span>
-              <span style="background:#112a1a; padding:2px 6px; border-radius:4px; border:1px solid #00b359; color:#00e676;">Precio Ref: <b>$${p.precio_ref.toFixed(2)}</b></span>
+              <span style="background:#e3e9dc; padding:2px 6px; border-radius:4px; border:1px solid #56634f;">Costo: <b>$${p.precio_costo.toFixed(2)}</b></span>
+              <span style="background:#112a1a; padding:2px 6px; border-radius:4px; border:1px solid #00b359; color:#14602f;">Precio Ref: <b>$${p.precio_ref.toFixed(2)}</b></span>
             </div>
           </div>
         </div>
 
-        <div style="font-size:14px; color:#ccc; background:#1a1a1a; padding:6px; border-radius:4px; margin-top:8px; text-align:left;">
+        <div style="font-size:14px; color:#333; background:#fff; padding:6px; border-radius:4px; margin-top:8px; text-align:left;">
           📜 <b>Ingredientes / Materiales:</b> ${listaIngredientesTxt}
         </div>
 
@@ -734,16 +734,16 @@ async function toggleListadoInsumos() {
 
   const insumos = await db.insumos.toArray();
   if (insumos.length === 0) {
-    contenedor.innerHTML = '<div class="card" style="color:#aaa; font-size:14px; text-align:center;">No hay insumos cargados todavía.</div>';
+    contenedor.innerHTML = '<div class="card" style="color:#444; font-size:14px; text-align:center;">No hay insumos cargados todavía.</div>';
     contenedor.classList.remove('hidden');
     return;
   }
 
-  let html = '<div class="card"><h4 style="margin:0 0 5px 0; font-size:14px; color:#00d9ff;">Insumos en Stock (Toca ✏️ para editar):</h4><table><tr><th>Insumo</th><th>Stock</th><th>Costo</th><th>Acción</th></tr>';
+  let html = '<div class="card"><h4 style="margin:0 0 5px 0; font-size:14px; color:#005a75;">Insumos en Stock (Toca ✏️ para editar):</h4><table><tr><th>Insumo</th><th>Stock</th><th>Costo</th><th>Acción</th></tr>';
   insumos.forEach((ins, i) => {
     html += `<tr class="${i % 2 === 0 ? 'row-even' : 'row-odd'}">
       <td>${ins.nombre}</td>
-      <td style="color:#00e676; font-weight:bold;">${ins.stock} ${ins.unidad}</td>
+      <td style="color:#14602f; font-weight:bold;">${ins.stock} ${ins.unidad}</td>
       <td>$${ins.costo_unitario.toFixed(2)} / ${ins.unidad}</td>
       <td><button class="btn btn-blue" style="padding:2px 6px; font-size:14px; margin:0;" onclick="cargarInsumoParaEditar(${ins.id})">✏️</button></td>
     </tr>`;
@@ -916,16 +916,16 @@ async function calcularMaximoProducible() {
       }
     } else {
       maximoPosible = 0;
-      detalleAnalisis += `<li style="color:#ff5252;">Falta registrar insumo ID ${c.id_insumo}</li>`;
+      detalleAnalisis += `<li style="color:#a3140c;">Falta registrar insumo ID ${c.id_insumo}</li>`;
     }
   }
   detalleAnalisis += "</ul>";
 
   const resultadoEl = document.getElementById('receta-resultado');
   if (maximoPosible === Infinity || maximoPosible <= 0) {
-    resultadoEl.innerHTML = `<span style="color:#ff5252;">⚠️ No se puede fabricar ninguna unidad. Falta stock de: <b>${insumoLimitante || 'insumos'}</b>.</span>`;
+    resultadoEl.innerHTML = `<span style="color:#a3140c;">⚠️ No se puede fabricar ninguna unidad. Falta stock de: <b>${insumoLimitante || 'insumos'}</b>.</span>`;
   } else {
-    resultadoEl.innerHTML = `<span style="color:#00e676; font-size:16px;">🎯 Con tu stock actual podés fabricar hasta <b>${maximoPosible} unidades</b>.<br><span style="font-size:14px; color:#ffb74d;">(El insumo que marca el límite es: ${insumoLimitante})</span></span>`;
+    resultadoEl.innerHTML = `<span style="color:#14602f; font-size:16px;">🎯 Con tu stock actual podés fabricar hasta <b>${maximoPosible} unidades</b>.<br><span style="font-size:14px; color:#8a4b00;">(El insumo que marca el límite es: ${insumoLimitante})</span></span>`;
   }
 
   const tablaEl = document.getElementById('receta-resultado-tabla');
@@ -1228,7 +1228,7 @@ async function cargarDetalleRecetaRegistrada() {
   if (!cont) return;
 
   if (!codProd) {
-    cont.innerHTML = '<span style="color:#aaa; font-size:14px;">Busque un producto para ver sus componentes.</span>';
+    cont.innerHTML = '<span style="color:#444; font-size:14px;">Busque un producto para ver sus componentes.</span>';
     if (imgEl) imgEl.style.display = 'none';
     if (phEl) phEl.style.display = 'flex';
     if (tituloEl) tituloEl.innerText = 'Seleccione producto';
@@ -1255,7 +1255,7 @@ async function cargarDetalleRecetaRegistrada() {
   // Cargar componentes de la receta
   const componentes = await db.recetas.where('codigo_prod').equals(codProd).toArray();
   if (componentes.length === 0) {
-    cont.innerHTML = '<div style="color:#aaa; font-size:14px;">Sin insumos cargados para este producto.</div>';
+    cont.innerHTML = '<div style="color:#444; font-size:14px;">Sin insumos cargados para este producto.</div>';
     return;
   }
 
@@ -1266,7 +1266,7 @@ async function cargarDetalleRecetaRegistrada() {
     const unidad = ins ? unidadUsoDe(c, ins) : '';
     html += `<tr>
       <td style="font-size:14px;">${nombreInsumo}</td>
-      <td style="font-size:14px; font-weight:bold; color:#00e676;">${c.cantidad_usada} ${unidad}</td>
+      <td style="font-size:14px; font-weight:bold; color:#14602f;">${c.cantidad_usada} ${unidad}</td>
       <td style="text-align:center;"><button class="btn btn-red" style="padding:1px 5px; font-size:14px; margin:0;" onclick="eliminarIngredienteReceta('${codProd}', ${c.id_insumo})">X</button></td>
     </tr>`;
   }
@@ -1510,7 +1510,7 @@ async function cargarHistorialCompras() {
 
   let html = `<div class="card" style="margin-top:12px;">
     <h4 style="margin:0 0 6px 0;">Mis últimas compras</h4>
-    <div style="text-align:center; color:#ffb74d; font-weight:bold; margin-bottom:6px;">Gastaste este mes: $${gastoMes.toFixed(2)}</div>
+    <div style="text-align:center; color:#8a4b00; font-weight:bold; margin-bottom:6px;">Gastaste este mes: $${gastoMes.toFixed(2)}</div>
     <table><tr><th>Fecha</th><th>Insumo</th><th>Cantidad</th><th>Pagué</th></tr>`;
   compras.slice(0, 10).forEach((c, i) => {
     html += `<tr class="${i % 2 === 0 ? 'row-even' : 'row-odd'}">
@@ -1532,11 +1532,11 @@ function crearFilaProduccion(p, tieneReceta) {
   fila.dataset.titulo = p.detalle;
 
   const titulo = document.createElement('div');
-  titulo.style.cssText = 'font-size:17px; font-weight:bold; color:#00d9ff; margin-bottom:2px;';
+  titulo.style.cssText = 'font-size:17px; font-weight:bold; color:#005a75; margin-bottom:2px;';
   titulo.textContent = p.detalle;
 
   const sub = document.createElement('div');
-  sub.style.cssText = 'font-size:14px; color:#aaa; margin-bottom:8px;';
+  sub.style.cssText = 'font-size:14px; color:#444; margin-bottom:8px;';
   sub.textContent = `Tenés ${p.stock} en stock` + (tieneReceta ? '' : ' · sin receta: solo suma stock');
 
   const control = document.createElement('div');
@@ -1584,7 +1584,7 @@ async function cargarPantallaProduccion() {
 
   const prods = (await db.productos.toArray()).sort((a, b) => a.detalle.localeCompare(b.detalle));
   if (prods.length === 0) {
-    cont.innerHTML = '<div class="card" style="text-align:center; color:#aaa;">Todavía no cargaste productos.<br>Entrá a <b>MIS PRODUCTOS Y RECETAS</b> para empezar.</div>';
+    cont.innerHTML = '<div class="card" style="text-align:center; color:#444;">Todavía no cargaste productos.<br>Entrá a <b>MIS PRODUCTOS Y RECETAS</b> para empezar.</div>';
   } else {
     const conReceta = new Set((await db.recetas.toArray()).map(r => r.codigo_prod));
     prods.forEach(p => cont.appendChild(crearFilaProduccion(p, conReceta.has(p.codigo))));
@@ -1681,7 +1681,7 @@ async function cargarHistorialProduccion() {
   let html = '<div class="card" style="margin-top:12px;"><h4 style="margin:0 0 6px 0;">Mis últimas producciones</h4>';
   prods.forEach(p => {
     const detalle = (p.items || []).map(i => `${esc(i.cantidad)} ${esc(i.detalle)}`).join(', ');
-    html += `<div style="font-size:14px; padding:5px 0; border-top:1px solid #333;"><b style="color:#00e676;">${formatearFechaHora(p.fecha)}</b> — ${detalle}</div>`;
+    html += `<div style="font-size:14px; padding:5px 0; border-top:1px solid #c9d1c1;"><b style="color:#14602f;">${formatearFechaHora(p.fecha)}</b> — ${detalle}</div>`;
   });
   cont.innerHTML = html + '</div>';
 }
@@ -1725,16 +1725,16 @@ async function actualizarVistaVenta() {
   let html = '';
   if (promo && promo.activa) {
     if (c.aplica) {
-      html += `<div style="color:#ffb74d; font-weight:bold;">🏷️ Promo aplicada: ${esc(c.texto)}</div>`;
-      html += `<div style="font-size:14px; color:#ccc;">${c.packs} × $${promo.precio_pack}` +
+      html += `<div style="color:#8a4b00; font-weight:bold;">🏷️ Promo aplicada: ${esc(c.texto)}</div>`;
+      html += `<div style="font-size:14px; color:#333;">${c.packs} × $${promo.precio_pack}` +
               (c.sueltas > 0 ? ` + ${c.sueltas} suelta(s) × $${pVenta}` : '') + `</div>`;
     } else if (c.motivo === 'precio') {
-      html += `<div style="color:#ffb74d;">🏷️ Hay una promo (${esc(c.texto)}), pero cambiaste el precio: no se aplica.</div>`;
+      html += `<div style="color:#8a4b00;">🏷️ Hay una promo (${esc(c.texto)}), pero cambiaste el precio: no se aplica.</div>`;
     } else {
-      html += `<div style="color:#ffb74d;">🏷️ Promo: ${esc(c.texto)}. Se aplica llevando ${promo.cantidad} o más.</div>`;
+      html += `<div style="color:#8a4b00;">🏷️ Promo: ${esc(c.texto)}. Se aplica llevando ${promo.cantidad} o más.</div>`;
     }
   }
-  html += `<div style="font-size:22px; font-weight:bold; color:#00e676;">Total a cobrar: $${c.total.toFixed(2)}</div>`;
+  html += `<div style="font-size:22px; font-weight:bold; color:#14602f;">Total a cobrar: $${c.total.toFixed(2)}</div>`;
   caja.innerHTML = html;
   caja.classList.remove('hidden');
 }
@@ -1754,12 +1754,12 @@ function crearFilaPromo(pr, p) {
   fila.className = 'card';
 
   const titulo = document.createElement('div');
-  titulo.style.cssText = 'font-size:17px; font-weight:bold; color:#00d9ff;';
+  titulo.style.cssText = 'font-size:17px; font-weight:bold; color:#005a75;';
   titulo.textContent = p.detalle;
 
   const ganancia = pr.precio_pack - p.precio_costo * pr.cantidad;
   const info = document.createElement('div');
-  info.style.cssText = `font-size:15px; margin:4px 0 10px 0; color:${ganancia < 0 ? '#ff5252' : '#ccc'};`;
+  info.style.cssText = `font-size:15px; margin:4px 0 10px 0; color:${ganancia < 0 ? '#a3140c' : '#333'};`;
   info.textContent = `${pr.cantidad} por $${pr.precio_pack} · ${ganancia < 0 ? 'perdés' : 'ganás'} $${Math.abs(ganancia).toFixed(2)} por pack`;
 
   const botones = document.createElement('div');
@@ -1792,13 +1792,13 @@ async function cargarListaPromos() {
     if (p) filas.push({ pr, p });
   }
   if (filas.length === 0) {
-    cont.innerHTML = '<div class="card" style="text-align:center; color:#aaa;">Todavía no cargaste promos.</div>';
+    cont.innerHTML = '<div class="card" style="text-align:center; color:#444;">Todavía no cargaste promos.</div>';
     return;
   }
   filas.sort((a, b) => a.p.detalle.localeCompare(b.p.detalle));
   const activas = filas.filter(f => f.pr.activa).length;
   const resumen = document.createElement('div');
-  resumen.style.cssText = 'text-align:center; color:#ffb74d; font-weight:bold; margin:10px 0;';
+  resumen.style.cssText = 'text-align:center; color:#8a4b00; font-weight:bold; margin:10px 0;';
   resumen.textContent = `${activas} de ${filas.length} promos activadas`;
   cont.appendChild(resumen);
   filas.forEach(({ pr, p }) => cont.appendChild(crearFilaPromo(pr, p)));
@@ -1870,7 +1870,7 @@ function actualizarVistaPromo() {
   const n = Number(document.getElementById('promo-cantidad').value);
   const precio = Number(document.getElementById('promo-precio').value);
   if (!p || !Number.isInteger(n) || n < 2 || !(precio > 0)) {
-    vista.style.color = '#aaa';
+    vista.style.color = '#444';
     vista.textContent = 'Completá la cantidad (2 o más) y cuánto pagan en total para ver la cuenta.';
     return;
   }
@@ -1881,11 +1881,11 @@ function actualizarVistaPromo() {
   if (precio < normal) html += ` (${Math.round((1 - precio / normal) * 100)}% menos)`;
   html += '<br>';
   if (precio >= normal) {
-    html += '<span style="color:#ffb74d;">⚠️ Esto no es un descuento: el precio es igual o mayor que el normal.</span>';
+    html += '<span style="color:#8a4b00;">⚠️ Esto no es un descuento: el precio es igual o mayor que el normal.</span>';
   } else if (ganancia < 0) {
-    html += `<span style="color:#ff5252; font-weight:bold;">⚠️ Perdés $${(-ganancia).toFixed(2)} por pack: el costo de esas ${n} unidades es $${(p.precio_costo * n).toFixed(2)}.</span>`;
+    html += `<span style="color:#a3140c; font-weight:bold;">⚠️ Perdés $${(-ganancia).toFixed(2)} por pack: el costo de esas ${n} unidades es $${(p.precio_costo * n).toFixed(2)}.</span>`;
   } else {
-    html += `<span style="color:#00e676; font-weight:bold;">Ganás $${ganancia.toFixed(2)} por pack.</span>`;
+    html += `<span style="color:#14602f; font-weight:bold;">Ganás $${ganancia.toFixed(2)} por pack.</span>`;
   }
   vista.innerHTML = html;
 }

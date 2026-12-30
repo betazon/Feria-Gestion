@@ -6,11 +6,11 @@
   <title>Sistema de Gestión de Feria</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#000000">
-  <script src="https://unpkg.com/dexie/dist/dexie.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="lib/dexie.min.js"></script>
+  <script src="lib/chart.umd.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; background-color: #000; color: #fff; margin: 0; padding: 15px; padding-bottom: 60px; }
+    body { font-family: Arial, sans-serif; background-color: #fff; color:#1f2a1e; margin: 0; padding: 15px; padding-bottom: 60px; }
     h2, h3, h4, h5, h6 { text-align: center; margin-top: 5px; }
     
     .btn { display: block; width: 100%; padding: 12px; margin: 6px 0; font-size: 15px; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; text-align: center; color: #fff; }
@@ -45,20 +45,20 @@
     .btn-gray { background-color: #444; }
     .btn-pink { background-color: #c2185b; }
     
-    input, select { width: 100%; padding: 10px; margin: 5px 0; background-color: #1a1a1a; color: #fff; border: 1px solid #444; border-radius: 4px; font-size: 15px; }
-    .card { background: #121212; border: 1px solid #333; padding: 10px; border-radius: 6px; margin-bottom: 8px; }
+    input, select { width: 100%; padding: 10px; margin: 5px 0; background-color: #fff; color:#1f2a1e; border: 1px solid #56634f; border-radius: 4px; font-size: 15px; }
+    .card { background: #f1f4ec; border: 1px solid #c9d1c1; padding: 10px; border-radius: 6px; margin-bottom: 8px; }
     .hidden { display: none !important; }
     
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-    .modal-content { background: #1a1a1a; padding: 20px; border-radius: 8px; width: 90%; max-width: 400px; border: 1px solid #444; }
+    .modal-content { background: #fff; padding: 20px; border-radius: 8px; width: 90%; max-width: 400px; border: 1px solid #56634f; }
 
     .banner-ad {
       position: fixed;
       bottom: 0;
       left: 0;
       width: 100%;
-      background: #111;
-      color: #00d9ff;
+      background: #f1f4ec;
+      color: #005a75;
       border-top: 2px solid #00b359;
       padding: 6px 10px;
       z-index: 1000;
@@ -77,10 +77,10 @@
     }
 
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border: 1px solid #333; padding: 6px; text-align: left; font-size: 13px; }
-    th { background-color: #222; }
-    .row-even { background-color: #181818; }
-    .row-odd { background-color: #101010; }
+    th, td { border: 1px solid #c9d1c1; padding: 6px; text-align: left; font-size: 13px; }
+    th { background-color: #e3e9dc; }
+    .row-even { background-color: #f1f4ec; }
+    .row-odd { background-color: #fff; }
 
     /* ===== Interfaz grande y simple (celular vertical) ===== */
     body { font-size: 17px; padding: 14px; padding-bottom: 70px; }
@@ -89,7 +89,7 @@
     .btn { min-height: 56px; font-size: 17px; padding: 14px; border-radius: 10px; }
     input, select { height: 54px; font-size: 18px; padding: 10px 12px; margin: 4px 0 8px; border-radius: 8px; }
     input[type="checkbox"] { height: 28px; width: 28px; }
-    label { display: block; font-size: 16px; font-weight: bold; color: #e0e0e0; margin: 12px 0 4px; }
+    label { display: block; font-size: 16px; font-weight: bold; color: #1f2a1e; margin: 12px 0 4px; }
     .card { padding: 14px; border-radius: 10px; margin-bottom: 12px; }
     th, td { font-size: 15px; padding: 8px 6px; }
     .contents { display: contents; }
@@ -109,8 +109,14 @@
     .stepper { display: flex; gap: 8px; align-items: center; }
     .stepper .btn { width: 72px; min-height: 56px; margin: 0; padding: 0; font-size: 30px; flex-shrink: 0; }
     .stepper input { text-align: center; font-size: 24px; margin: 0; min-height: 56px; }
-    .tip { border-left: 4px solid #00d9ff; background: #081d24; }
-    .tip p { margin: 0; font-size: 14px; color: #b3f0ff; }
+    .tip { border-left: 4px solid #005a75; background: #e6f2f7; }
+    .tip p { margin: 0; font-size: 14px; color: #0b3c4d; }
+  
+    /* Letra grande y fondo claro para leer al sol */
+    body { font-size: 20px; } h3 { font-size: 26px; } h4 { font-size: 20px; text-align: left; margin: 18px 0 4px; }
+    .btn { font-size: 20px; min-height: 64px; } label { font-size: 19px; } input, select { font-size: 21px; height: 60px; }
+    .btn-big { font-size: 21px; } .btn-big small, .tile small { font-size: 16px; } .card p, th, td { font-size: 17px; }
+    .bien { color: #14602f; font-weight: bold; font-size: 24px; } .mal { color: #a3140c; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -120,12 +126,12 @@
     <h2>¡BIENVENIDO A LA FERIA!</h2>
     <div style="text-align:center; margin: 15px 0;">
       <div style="width: 90px; height: 90px; background: #00b359; border-radius: 50%; display: flex; align-items:center; justify-content:center; margin: 0 auto; font-size: 32px; border: 2px solid #fff;">🧵</div>
-      <h3 style="color:#00d9ff; margin:10px 0 5px 0;">Gestión Ferial Colaborativa</h3>
-      <p style="font-size:14px; color:#aaa; padding: 0 15px;">Para combatir la invisibilidad de nuestro trabajo. 100% gratis, sin intermediarios y tus datos quedan en tu celular.</p>
+      <h3 style="color:#005a75; margin:10px 0 5px 0;">Gestión Ferial Colaborativa</h3>
+      <p style="font-size:14px; color:#444; padding: 0 15px;">Para combatir la invisibilidad de nuestro trabajo. 100% gratis, sin intermediarios y tus datos quedan en tu celular.</p>
     </div>
 
     <div class="card" style="border-left: 4px solid #00b359;">
-      <h4 style="margin:0 0 8px 0; font-size:14px; text-align:left; color:#00e676;">Configuración Inicial:</h4>
+      <h4 style="margin:0 0 8px 0; font-size:14px; text-align:left; color:#14602f;">Configuración Inicial:</h4>
       
       <label for="reg-nombre">Tu Nombre / Emprendimiento:</label>
       <input type="text" id="reg-nombre" placeholder="Ej: Artesanías Aike">
@@ -149,7 +155,7 @@
     </div>
 
     <!-- TÉRMINOS Y DESCARGO DE RESPONSABILIDAD -->
-    <div class="card" style="font-size:14px; color:#bbb; max-height: 80px; overflow-y: scroll; border: 1px solid #444;">
+    <div class="card" style="font-size:14px; color:#333; max-height: 80px; overflow-y: scroll; border: 1px solid #56634f;">
       <b>Términos y Descargo de Responsabilidad:</b><br>
       Esta aplicación se provee de forma libre y solidaria entre feriantes. El creador no se responsabiliza por pérdidas de datos por borrado de caché del navegador. Los registros financieros y de stock son de uso exclusivo y privado del usuario; ningún dato económico sale de su dispositivo salvo que decida exportarlo.
     </div>
@@ -181,22 +187,26 @@
       <p><b>👋 Para empezar:</b> entrá a <b>MIS PRODUCTOS</b> y cargá lo que vendés.</p>
     </div>
 
-    <div class="menu-grid">
-      <button class="tile btn-green" onclick="mostrarPantalla('pantalla-venta')"><span class="ico">💰</span><span>VENDER<small>Anotar una venta</small></span></button>
-      <button id="btn-menu-producir" class="tile btn-orange" onclick="mostrarPantalla('pantalla-producir')"><span class="ico">🍞</span><span>PRODUCIR<small>Lo que fabricaste</small></span></button>
-      <button id="btn-menu-comprar" class="tile btn-purple" onclick="mostrarPantalla('pantalla-comprar')"><span class="ico">🛒</span><span>COMPRAR INSUMOS<small>Lo que compraste</small></span></button>
-      <button class="tile btn-blue" onclick="mostrarPantalla('pantalla-armar')"><span class="ico">📦</span><span>MIS PRODUCTOS<small>Y recetas</small></span></button>
-      <button class="tile btn-yellow" onclick="mostrarPantalla('pantalla-consulta')"><span class="ico">🔍</span><span>VER MI STOCK<small>Qué tengo</small></span></button>
-      <button class="tile btn-teal" onclick="mostrarPantalla('pantalla-reportes-menu')"><span class="ico">📊</span><span>CÓMO ME FUE<small>Ventas y ganancia</small></span></button>
-      <button class="tile btn-pink" onclick="mostrarPantalla('pantalla-promos')"><span class="ico">🏷️</span><span>PROMOS<small>2x1, 3x2 y más</small></span></button>
-      <button class="tile btn-gray" onclick="mostrarPantalla('pantalla-mas')"><span class="ico">⚙️</span><span>MÁS OPCIONES<small>Respaldo y otras</small></span></button>
-    </div>
+    <h4>En la feria</h4>
+      <button class="btn btn-big btn-green"  onclick="mostrarPantalla('pantalla-venta')"><span class="ico">💰</span><span>VENDER</span></button>
+      <button class="btn btn-big btn-pink"  onclick="mostrarPantalla('pantalla-promos')"><span class="ico">🏷️</span><span>OFERTA DE CIERRE<small>2x1, 3x2</small></span></button>
+<h4>Preparar, en este orden</h4>
+      <button class="btn btn-big btn-purple solo-productor"  onclick="mostrarPantalla('pantalla-insumos')"><span class="ico">1️⃣</span><span>MIS INSUMOS<small>Qué compro y cuánto sale</small></span></button>
+      <button class="btn btn-big btn-purple solo-productor"  onclick="validarYIrARecetas()"><span class="ico">2️⃣</span><span>MIS RECETAS<small>Qué lleva cada producto</small></span></button>
+      <button class="btn btn-big btn-orange"  onclick="mostrarPantalla('pantalla-nuevo')"><span class="ico">3️⃣</span><span>MI PRODUCTO<small>Nombre y foto</small></span></button>
+      <button class="btn btn-big btn-blue"  onclick="mostrarPantalla('pantalla-precio')"><span class="ico">4️⃣</span><span>¿A CUÁNTO VENDO?<small>Costo, precio y ganancia</small></span></button>
+      <button class="btn btn-big btn-orange" id="btn-menu-producir" onclick="mostrarPantalla('pantalla-producir')"><span class="ico">5️⃣</span><span>HICE PRODUCTOS<small>Sumar a mi stock</small></span></button>
+<h4>Además</h4>
+      <button class="btn btn-big btn-purple" id="btn-menu-comprar" onclick="mostrarPantalla('pantalla-comprar')"><span class="ico">🛒</span><span>COMPRÉ INSUMOS</span></button>
+      <button class="btn btn-big btn-yellow"  onclick="mostrarPantalla('pantalla-consulta')"><span class="ico">🔍</span><span>MI STOCK</span></button>
+      <button class="btn btn-big btn-teal"  onclick="mostrarPantalla('pantalla-reportes-menu')"><span class="ico">📊</span><span>CÓMO ME FUE</span></button>
+      <button class="btn btn-big btn-gray"  onclick="mostrarPantalla('pantalla-mas')"><span class="ico">⚙️</span><span>MÁS OPCIONES</span></button>
   </div>
 
   <!-- SUBMENÚ: MIS PRODUCTOS Y RECETAS (pasos 1-2-3) -->
   <div id="pantalla-armar" class="hidden">
     <h3>MIS PRODUCTOS Y RECETAS</h3>
-    <p style="font-size:15px; color:#ccc; text-align:center; margin:0 0 6px 0;">Seguí el orden de los pasos.</p>
+    <p style="font-size:15px; color:#333; text-align:center; margin:0 0 6px 0;">Seguí el orden de los pasos.</p>
 
     <div class="menu-grid">
       <div id="seccion-pasos-productor" class="contents">
@@ -226,6 +236,7 @@
   <div id="pantalla-mas" class="hidden">
     <h3>MÁS OPCIONES</h3>
     <div class="menu-grid">
+      <button class="tile btn-purple" onclick="mostrarPantalla('pantalla-grilla')"><span class="ico">⚡</span><span>CARGA RÁPIDA<small>Varios productos juntos</small></span></button>
       <div id="seccion-calculadora-extra" class="contents">
         <button class="tile btn-blue" onclick="mostrarPantalla('pantalla-calculadora-lote')"><span class="ico">🧮</span><span>CALCULADORA DE LOTE<small>Cuánto necesito</small></span></button>
       </div>
@@ -256,8 +267,8 @@
     <div id="promo-sugerencias"></div>
 
     <div id="promo-form" class="card hidden">
-      <div id="promo-titulo" style="font-size:18px; font-weight:bold; color:#00d9ff;"></div>
-      <div id="promo-ref" style="font-size:14px; color:#aaa; margin-bottom:6px;"></div>
+      <div id="promo-titulo" style="font-size:18px; font-weight:bold; color:#005a75;"></div>
+      <div id="promo-ref" style="font-size:14px; color:#444; margin-bottom:6px;"></div>
 
       <label>Armar rápido</label>
       <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;">
@@ -304,7 +315,7 @@
     <label for="compra-total">¿Cuánto pagaste en total? ($)</label>
     <input type="number" step="any" inputmode="decimal" id="compra-total" oninput="actualizarVistaCompra()" placeholder="Ej: 5000">
 
-    <div id="compra-vista" class="card" style="text-align:center; color:#00e676; margin-top:10px;"></div>
+    <div id="compra-vista" class="card" style="text-align:center; color:#14602f; margin-top:10px;"></div>
 
     <button class="btn btn-big btn-green" onclick="confirmarCompra()">
       <span class="ico">✅</span><span>CONFIRMAR COMPRA</span>
@@ -339,8 +350,8 @@
     <h3>REGISTRAR VENTA</h3>
 
     <!-- TARJETA DE EDUCACIÓN FINANCIERA -->
-    <div class="card" style="border-left: 4px solid #00d9ff; background: #081d24; margin-bottom: 10px;">
-      <p style="margin: 0; font-size:14px; color: #b3f0ff;">
+    <div class="card" style="border-left: 4px solid #005a75; background: #e6f2f7; margin-bottom: 10px;">
+      <p style="margin: 0; font-size:14px; color: #0b3c4d;">
         <b>💡 Tip de Venta:</b> Al confirmar la venta, la app descuenta las unidades de tu stock. Los insumos se descuentan cuando anotás lo que <b>producís</b>.
       </p>
     </div>
@@ -351,8 +362,8 @@
 
     <div class="card" style="margin-top: 10px;">
       <div id="venta-detalle">Detalle: -</div>
-      <div id="venta-costo" style="color:#aaa; font-size:14px;">Costo: $0.00</div>
-      <div id="venta-ref" style="color:#00e676; font-size:14px;">Precio Ref: $0.00 | Stock: 0</div>
+      <div id="venta-costo" style="color:#444; font-size:14px;">Costo: $0.00</div>
+      <div id="venta-ref" style="color:#14602f; font-size:14px;">Precio Ref: $0.00 | Stock: 0</div>
     </div>
 
     <label for="venta-precio">Precio de venta final ($)</label>
@@ -369,15 +380,15 @@
     <h3>REPORTE DE VENTAS DIARIO</h3>
 
     <!-- TARJETA DE EDUCACIÓN FINANCIERA -->
-    <div class="card" style="border-left: 4px solid #ffb74d; background: #261c0e; margin-bottom: 10px;">
-      <p style="margin: 0; font-size:14px; color: #ffe0b2;">
+    <div class="card" style="border-left: 4px solid #8a4b00; background: #fdf0dc; margin-bottom: 10px;">
+      <p style="margin: 0; font-size:14px; color: #4d3200;">
         <b>💰 Educación Financiera:</b> Recordá que <b>Vender no es Ganar</b>. Lo vendido cubre primero tus insumos y materiales (costo). La ganancia es lo que queda limpio para vos.
       </p>
     </div>
 
     <label for="reporte-fecha">Fecha del reporte</label>
     <input type="date" id="reporte-fecha" onchange="cargarReporteVentas()">
-    <div id="reporte-totales" style="color:#00e676; font-weight:bold; margin: 10px 0; text-align:center;">Vendido: $0.00 | Ganancia: $0.00</div>
+    <div id="reporte-totales" style="color:#14602f; font-weight:bold; margin: 10px 0; text-align:center;">Vendido: $0.00 | Ganancia: $0.00</div>
     <div id="reporte-lista"></div>
     <button class="btn btn-green" onclick="compartirReporteWhatsApp()">COMPARTIR REPORTE (WhatsApp)</button>
     <button class="btn btn-gray" onclick="mostrarPantalla('pantalla-menu')">VOLVER AL MENÚ</button>
@@ -412,9 +423,9 @@
       <div id="reporte-sugerencias-prod"></div>
       
       <div id="reporte-ficha-detalle" class="hidden" style="margin-top:10px; text-align:center;">
-        <img id="ficha-foto" src="" style="width:110px; height:110px; object-fit:cover; border-radius:8px; border:1px solid #444; display:none; margin:0 auto 8px auto;">
-        <h5 id="ficha-nombre" style="margin:5px 0; color:#00d9ff;"></h5>
-        <div id="ficha-precios" style="font-size:14px; color:#00e676; margin-bottom:8px;"></div>
+        <img id="ficha-foto" src="" style="width:110px; height:110px; object-fit:cover; border-radius:8px; border:1px solid #56634f; display:none; margin:0 auto 8px auto;">
+        <h5 id="ficha-nombre" style="margin:5px 0; color:#005a75;"></h5>
+        <div id="ficha-precios" style="font-size:14px; color:#14602f; margin-bottom:8px;"></div>
         <div id="ficha-ingredientes" style="text-align:left;"></div>
       </div>
     </div>
@@ -477,11 +488,11 @@
       </div>
 
       <div id="prod-preview-container" style="display:none;">
-        <img id="prod-foto-preview" src="" style="width:100px; height:100px; object-fit:cover; border-radius:6px; border:1px solid #444;">
+        <img id="prod-foto-preview" src="" style="width:100px; height:100px; object-fit:cover; border-radius:6px; border:1px solid #56634f;">
       </div>
     </div>
 
-    <div id="prod-estado" style="color:#ffb74d; text-align:center; margin:5px; font-size:14px;"></div>
+    <div id="prod-estado" style="color:#8a4b00; text-align:center; margin:5px; font-size:14px;"></div>
     <button class="btn btn-green" onclick="guardarProducto()">GUARDAR PRODUCTO</button>
     <button class="btn btn-gray" onclick="mostrarPantalla('pantalla-menu')">VOLVER AL MENÚ</button>
   </div>
@@ -491,8 +502,8 @@
     <h3>GESTIÓN DE INSUMOS</h3>
 
     <!-- TARJETA DE EDUCACIÓN FINANCIERA -->
-    <div class="card" style="border-left: 4px solid #00d9ff; background: #081d24; margin-bottom: 10px;">
-      <p style="margin: 0; font-size:14px; color: #b3f0ff;">
+    <div class="card" style="border-left: 4px solid #005a75; background: #e6f2f7; margin-bottom: 10px;">
+      <p style="margin: 0; font-size:14px; color: #0b3c4d;">
         <b>💡 Gestión Inteligente:</b> Seleccioná la unidad correcta para que la app pueda descontar automáticamente en las recetas.
       </p>
     </div>
@@ -511,7 +522,7 @@
       <option value="un">Unidades (un)</option>
     </select>
 
-    <label for="insumo-costo">Costo por unidad ($)</label>
+    <label for="insumo-costo">Precio de UN kilo, litro, metro o unidad ($)</label>
     <input type="number" step="0.01" id="insumo-costo" placeholder="Ej: 1200">
     <label for="insumo-stock">Stock disponible</label>
     <input type="number" step="0.01" id="insumo-stock" placeholder="Ej: 5">
@@ -538,20 +549,20 @@
     <input type="text" id="receta-cod-prod" oninput="cargarDetalleRecetaRegistrada()" style="margin-top: 8px;" placeholder="Se completa al elegir">
     
     <!-- CONTENEDOR EN DOS COLUMNAS: FOTO (IZQ) E INGREDIENTES (DER) -->
-    <div id="receta-vista-previa" class="card" style="display:flex; gap:12px; align-items:flex-start; background:#181818; border-left:4px solid #800080; margin-top:10px; flex-wrap:wrap;">
+    <div id="receta-vista-previa" class="card" style="display:flex; gap:12px; align-items:flex-start; background:#f1f4ec; border-left:4px solid #800080; margin-top:10px; flex-wrap:wrap;">
       
       <!-- Columna Izquierda: Foto y Datos Generales -->
       <div style="flex: 1; min-width: 110px; text-align:center;">
-        <img id="receta-foto-preview" src="" style="width:100%; max-width:110px; height:110px; object-fit:cover; border-radius:8px; border:1px solid #444; display:none; margin:0 auto 6px auto;">
-        <div id="receta-foto-placeholder" style="width:100px; height:100px; background:#222; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#777; margin:0 auto 6px auto; border:1px dashed #444;">Sin Foto</div>
-        <div id="receta-prod-titulo" style="font-size:14px; font-weight:bold; color:#00d9ff;">Seleccione producto</div>
+        <img id="receta-foto-preview" src="" style="width:100%; max-width:110px; height:110px; object-fit:cover; border-radius:8px; border:1px solid #56634f; display:none; margin:0 auto 6px auto;">
+        <div id="receta-foto-placeholder" style="width:100px; height:100px; background:#e3e9dc; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#555; margin:0 auto 6px auto; border:1px dashed #56634f;">Sin Foto</div>
+        <div id="receta-prod-titulo" style="font-size:14px; font-weight:bold; color:#005a75;">Seleccione producto</div>
       </div>
 
       <!-- Columna Derecha: Tabla de Ingredientes Cargados -->
       <div style="flex: 2; min-width: 180px;">
-        <h4 style="margin:0 0 6px 0; font-size:14px; color:#00e676; text-align:left;">Ingredientes / Materiales:</h4>
+        <h4 style="margin:0 0 6px 0; font-size:14px; color:#14602f; text-align:left;">Ingredientes / Materiales:</h4>
         <div id="receta-ingredientes-lista" style="font-size:14px;">
-          <span style="color:#aaa; font-size:14px;">Busque un producto para ver sus componentes.</span>
+          <span style="color:#444; font-size:14px;">Busque un producto para ver sus componentes.</span>
         </div>
       </div>
 
@@ -559,7 +570,7 @@
 
     <!-- FORMULARIO PARA ASOCIAR INSUMOS -->
     <div class="card" style="margin-top:10px;">
-      <h4 style="margin:0 0 8px 0; font-size:14px; text-align:left; color:#ccc;">+ Agregar Insumo a la Receta:</h4>
+      <h4 style="margin:0 0 8px 0; font-size:14px; text-align:left; color:#333;">+ Agregar Insumo a la Receta:</h4>
       <label for="receta-select-insumo">Insumo a agregar</label>
       <select id="receta-select-insumo"></select>
       <div style="display:flex; gap:10px; align-items:flex-end;">
@@ -598,7 +609,7 @@
     </div>
 
     <div id="receta-resultado-tabla"></div>
-    <div id="receta-resultado" style="color:#00e676; text-align:center; margin:10px; font-weight:bold; font-size:15px;"></div>
+    <div id="receta-resultado" style="color:#14602f; text-align:center; margin:10px; font-weight:bold; font-size:15px;"></div>
     
     <button class="btn btn-green" onclick="compartirComprasWhatsApp()">ENVIAR COMPRAS FALTANTES POR WHATSAPP</button>
     <button class="btn btn-gray" onclick="mostrarPantalla('pantalla-menu')">VOLVER AL MENÚ</button>
@@ -615,7 +626,7 @@
   <!-- PANTALLA 10: COPIA DE RESPALDO -->
   <div id="pantalla-backup" class="hidden">
     <h3>RESPALDO DE DATOS</h3>
-    <p style="font-size:14px; color:#aaa; text-align:center;">Guardá una copia de seguridad o cargá tus datos de otro dispositivo.</p>
+    <p style="font-size:14px; color:#444; text-align:center;">Guardá una copia de seguridad o cargá tus datos de otro dispositivo.</p>
     
     <button class="btn btn-green" onclick="exportarArchivoRespaldo()">📥 Descargar Respaldo (Archivo JSON)</button>
 
@@ -629,10 +640,29 @@
 
   <!-- PANTALLA 11: BORRAR PRODUCTO -->
   <div id="pantalla-borrar" class="hidden">
-    <h3 style="color:#ff5252;">BORRAR PRODUCTO</h3>
+    <h3 style="color:#a3140c;">BORRAR PRODUCTO</h3>
     <label for="borrar-codigo">Código del producto a borrar</label>
     <input type="text" id="borrar-codigo" placeholder="Ej: 101">
     <button class="btn btn-red" onclick="ejecutarBorrado()">ELIMINAR DEFINITIVAMENTE</button>
+    <button class="btn btn-gray" onclick="mostrarPantalla('pantalla-menu')">VOLVER AL MENÚ</button>
+  </div>
+
+  <div id="pantalla-precio" class="hidden">
+    <h3>¿A CUÁNTO VENDO?</h3>
+    <label for="precio-prod">Producto</label>
+    <select id="precio-prod" onchange="elegirProductoPrecio()"></select>
+    <label for="precio-tanda">¿Cuántos salen de una tanda?</label>
+    <input type="number" inputmode="decimal" id="precio-tanda" value="1" oninput="calcularPrecio()">
+    <label for="precio-gastos">Gas, luz y envases de la tanda ($)</label>
+    <input type="number" inputmode="decimal" id="precio-gastos" value="" oninput="calcularPrecio()">
+    <label for="precio-horas">Horas de trabajo</label>
+    <input type="number" inputmode="decimal" id="precio-horas" value="" oninput="calcularPrecio()">
+    <label for="precio-hora">¿Cuánto querés ganar por hora? ($)</label>
+    <input type="number" inputmode="decimal" id="precio-hora" value="" oninput="calcularPrecio()">
+    <label for="precio-venta">¿A cuánto lo vendés? ($)</label>
+    <input type="number" inputmode="decimal" id="precio-venta" value="" oninput="calcularPrecio()">
+    <div id="precio-resultado" class="card"></div>
+    <button class="btn btn-green" onclick="guardarPrecio()">GUARDAR PRECIO</button>
     <button class="btn btn-gray" onclick="mostrarPantalla('pantalla-menu')">VOLVER AL MENÚ</button>
   </div>
 
@@ -640,7 +670,7 @@
   <div id="modal-publicidad" class="modal-overlay hidden">
     <div class="modal-content">
       <h3 style="margin-top:0;">SELECCIONE SU RUBRO</h3>
-      <p style="font-size:14px; color:#ccc;">Al guardar, se enviará el código por WhatsApp para asignarle el banner de auspiciantes adecuado.</p>
+      <p style="font-size:14px; color:#333;">Al guardar, se enviará el código por WhatsApp para asignarle el banner de auspiciantes adecuado.</p>
       
       <label for="select-rubro-pub">Tu rubro</label>
     <select id="select-rubro-pub">
@@ -666,5 +696,6 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="interfaz.js"></script>
 </body>
 </html>
